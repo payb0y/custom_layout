@@ -58,6 +58,44 @@
     },
   ];
 
+  // --- Translation ----------------------------------------------------------
+
+  /**
+   * Text in the user's language. Nextcloud loads l10n/<lang>.js for this app
+   * together with this script (Util::addScript), so window.t knows the Dutch
+   * texts; without a translation, or without window.t, the English text shows.
+   */
+  function tr(text) {
+    return typeof window.t === "function" ? window.t("custom_layout", text) : text;
+  }
+
+  /**
+   * Apps In Zicht shows under its own name (Talk = ProjectLijn, Deck =
+   * Voortgangsmonitor, Whiteboard = Samenwerkingsbord in Dutch), by app id.
+   * The value is the English name, which is also the translation key.
+   * Every other app keeps the name Nextcloud gives it.
+   */
+  const PRODUCT_NAMES = {
+    spreed: "Talk",
+    talk: "Talk",
+    deck: "Deck",
+    whiteboard: "Whiteboard",
+  };
+
+  /** Group headings as shown; the GROUPS titles above stay the internal ids. */
+  const GROUP_TITLES = {
+    OVERVIEW: "Overview",
+    PROJECTS: "Projects",
+    COLLABORATION: "Collaboration",
+    OTHER: "Other",
+  };
+
+  /** The label an app is shown under in the sidebar. */
+  function displayLabel(link) {
+    const name = PRODUCT_NAMES[getAppId(link)];
+    return name ? tr(name) : getAppLabel(link);
+  }
+
   const STORAGE_KEY = "cl:sidebar:mode";
   const LEGACY_STORAGE_KEY = "cl:sidebar:collapsed";
 
@@ -314,7 +352,7 @@
     sidebarEl = document.createElement("aside");
     sidebarEl.className = "cl-sidebar";
     sidebarEl.setAttribute("role", "navigation");
-    sidebarEl.setAttribute("aria-label", "Custom application sidebar");
+    sidebarEl.setAttribute("aria-label", tr("Custom application sidebar"));
 
     const toggleBar = document.createElement("div");
     toggleBar.className = "cl-sidebar__toggle-bar";
@@ -322,7 +360,7 @@
     const toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
     toggleBtn.className = "cl-sidebar__toggle";
-    toggleBtn.setAttribute("aria-label", "Toggle sidebar");
+    toggleBtn.setAttribute("aria-label", tr("Toggle sidebar"));
     toggleBtn.appendChild(makeChevronSvg());
     toggleBtn.addEventListener("click", onToggleClick);
     toggleBar.appendChild(toggleBtn);
@@ -364,7 +402,7 @@
       a.classList.add("cl-item--active");
     }
 
-    const label = getAppLabel(link);
+    const label = displayLabel(link);
 
     const iconWrap = document.createElement("span");
     iconWrap.className = "cl-item__icon";
@@ -387,7 +425,7 @@
 
     const titleEl = document.createElement("div");
     titleEl.className = "cl-group__title";
-    titleEl.textContent = title;
+    titleEl.textContent = tr(GROUP_TITLES[title] || title);
     group.appendChild(titleEl);
 
     links.forEach((link) => group.appendChild(buildItem(link)));
@@ -499,7 +537,7 @@
     if (more) {
       const item = buildItem(more);
       const lbl = item.querySelector(".cl-item__label");
-      if (lbl) lbl.textContent = "More apps";
+      if (lbl) lbl.textContent = tr("More apps");
       const ic = item.querySelector(".cl-item__icon");
       if (ic && !ic.querySelector("img") && !ic.querySelector("svg")) {
         ic.replaceChildren(makeMoreAppsSvg());

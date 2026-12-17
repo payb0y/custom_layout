@@ -1,0 +1,15 @@
+{
+    "translations": {
+        "Collaboration": "Samenwerking",
+        "Custom application sidebar": "Applicatienavigatie",
+        "Deck": "Voortgangsmonitor",
+        "More apps": "Meer apps",
+        "Other": "Overig",
+        "Overview": "Overzicht",
+        "Projects": "Projecten",
+        "Talk": "ProjectLijn",
+        "Toggle sidebar": "Navigatie in- of uitklappen",
+        "Whiteboard": "Samenwerkingsbord"
+    },
+    "pluralForm": "nplurals=2; plural=(n != 1);"
+}
