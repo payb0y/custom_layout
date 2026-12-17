@@ -3,9 +3,9 @@
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>custom_layout</id>
 	<name>Custom Layout</name>
-	<summary>Modern SaaS-style sidebar navigation for Nextcloud</summary>
+	<summary>Modern SaaS-style sidebar navigation for In Zicht</summary>
 	<description><![CDATA[
-Replaces the default Nextcloud horizontal app menu with a modern, foldable
+Replaces the default horizontal app menu with a modern, foldable
 left sidebar inspired by contemporary SaaS dashboards.
 
 Features:
@@ -15,7 +15,7 @@ Features:
 - Responsive (auto-collapse on small screens)
 - Non-invasive: pure CSS + JS overlay, no core file changes
 
-Compatible with Nextcloud 29–34.
+Compatible with server versions 29–34.
 	]]></description>
 	<version>1.2.0</version>
 	<licence>agpl</licence>
